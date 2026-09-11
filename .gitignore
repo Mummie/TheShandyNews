@@ -1,6 +1,15 @@
 # Local Netlify folder
 .netlify
+
+# Hugo build output
 public
+.hugo_build.lock
+
+# Hugo's build cache. NOT an asset directory -- `hugo --gc` deletes unrecognized
+# entries, so never park source files here (images belong in content/ or assets/).
+/resources/_gen/
+
+# OS / editor
 .DS_Store
 .vscode
 .history

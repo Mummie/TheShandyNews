@@ -1,92 +1,57 @@
 baseurl = "https://sethhandy.com"
-languageLang = "en"
-# RSS, categories and tags disabled for an easy start
-# See configuration options for more details: 
-# https://gohugo.io/getting-started/configuration/#toml-configuration
-disableKinds = ["RSS", "taxonomy", "taxonomyTerm"]
-languageCode = "en-us"
-defaultContentLanguage   = "en"
 title = "The Shandy News"
-isMultilingual           = false
-theme                    = "terminal"
-pygmentsStyle            = "monokai"                        # https://help.farbox.com/pygments.html
-pygmentsCodefences       = true
-# googleAnalytics        = "@TODO PUT TRACKING CODE HERE OR SOME SHIT WITH GTM"                               # Tracking code, eg. "UA-111111111-1"
+theme = "terminal"
+
+locale = "en-us"
+defaultContentLanguage = "en"
+
+# RSS off, and "taxonomy" disables the /tags/ index page.
+# Individual term pages (/tags/<name>/) are kind "term" and still build.
+disableKinds = ["RSS", "taxonomy"]
+
+googleAnalytics = "G-DL5R47ZC1H"
 
 [params]
-    dateform             = "Mon Jan 02, 2006"
-    dateformfull         = "Mon Jan 2 2006 15:04:05 EST"
-    favicon              = "sam.ico"
-    homepage             = "main"       
-    centerTheme          = true
-    footerText           = "If it compiled first try I *probably* didn't code it"
+    dateform   = "Mon Jan 02, 2006"
+    centerTheme = true
+    # Shown as the <meta description> on the home page.
+    subtitle    = "Notes on software engineering, AI workflows, and life as a tech lead."
+    keywords    = "software engineering, AI workflows, tech lead, staff engineer, cloud, data engineering, Go"
+    copyright   = "Seth Handy"
+    footerText  = "If it compiled first try I *probably* didn't code it"
 
+    # UI strings used by the terminal theme
+    menuMore               = "Show more"
+    readMore               = "Read more"
+    readOtherPosts         = "Read other posts"
+    newerPosts             = "Newer posts"
+    olderPosts             = "Older posts"
+    missingContentMessage  = "Page not found..."
+    missingBackButtonLabel = "Back to home page"
+    minuteReadingTime      = "min read"
+    words                  = "words"
+
+    [params.logo]
+        logoText     = "Shandy"
+        logoHomeLink = "/"
 
 [languages]
   [languages.en]
-    languageName = "English"
-    title = "Terminal"
+    label = "English"
 
-    [languages.en.params]
-      subtitle = "A simple, retro theme for Hugo"
-      owner = ""
-      keywords = ""
-      copyright = ""
-      menuMore = "Show more"
-      readMore = "Read more"
-      readOtherPosts = "Read other posts"
-      newerPosts = "Newer posts"
-      olderPosts = "Older posts"
-      missingContentMessage = "Page not found..."
-      missingBackButtonLabel = "Back to home page"
-      minuteReadingTime = "min read"
-      words = "words"
+    [languages.en.menu]
+      [[languages.en.menu.main]]
+        identifier = "about"
+        name = "About"
+        url = "/about"
+      [[languages.en.menu.main]]
+        identifier = "posts"
+        name = "Posts"
+        url = "/posts"
+      [[languages.en.menu.main]]
+        identifier = "photography"
+        name = "Photography"
+        url = "/photos"
 
-      [languages.en.params.logo]
-        logoText = "Shandy"
-        logoHomeLink = "/"
-
-      [languages.en.menu]
-        [[languages.en.menu.main]]
-          identifier = "about"
-          name = "About"
-          url = "/about"
-        [[languages.en.menu.main]]
-          identifier = "posts"
-          name = "Posts"
-          url = "/posts"
-        [[languages.en.menu.main]]
-          identifier = "photography"
-          name = "Photography"
-          url = "/photos"
-
-
-# Metadata for Open Graph and Twitter
-    description          = "Seth Handy - Full Stack Lead Developer"              
-    images               = ["tn.png"]                      
-    title                = "Shandy Code Dojo"
-
-[[params.videoBackground.sources]]
-    source  = "/sample_video.mp4"
-    type    = "video/mp4"
-    poster  = "/background.png"
-[params.videoBackground]
-    overlay = "rgba(0, 0, 0, 0.4)" # optional
-
-[[params.mainMenu]]
-    link = "posts"
-    text = "posts"
-
-[[params.mainMenu]]
-    link = "portfolio"
-    text = "portfolio"
-
-[[params.mainMenu]]
-    link = "about"
-    text = "who is seth?"
-
-[[params.mainMenu]]
-    link = "resume"
-    text = "peep my resume"
 [imaging]
     quality = 75

@@ -1,31 +1,28 @@
+# Build config for TheShandyNews (Hugo + hugo-theme-terminal v4.2.5)
+#
+# HUGO_VERSION is declared ONCE here so every deploy context inherits it.
+# It previously had to be repeated per-context, which is how the pin drifted.
+# The theme requires Hugo Extended >= 0.90 (themes/terminal/theme.toml);
+# Netlify installs the extended build for this version automatically.
+#
+# The theme's stylesheets are plain CSS, compiled by Hugo's own
+# `resources.Match | minify | fingerprint` pipeline, so postcss/autoprefixer
+# are NOT needed and the old `npm i -g postcss ...` step has been dropped.
+#
+# themes/terminal is a git submodule; Netlify initializes submodules
+# automatically because .gitmodules uses a public HTTPS URL.
+
 [build]
 publish = "public"
-command = "npm i -g postcss postcss-cli autoprefixer@9.8.6 && hugo --minify"
+command = "hugo --gc --minify"
 
-[context.production.environment]
-HUGO_VERSION = "0.71.1"
+[build.environment]
+HUGO_VERSION = "0.164.0"
 HUGO_ENV = "production"
 HUGO_ENABLEGITINFO = "true"
-
-[context.split1]
-command = "hugo --gc --minify --enableGitInfo"
-
-[context.split1.environment]
-HUGO_VERSION = "0.71.1"
-HUGO_ENV = "production"
 
 [context.deploy-preview]
 command = "hugo --gc --minify --buildFuture -b $DEPLOY_PRIME_URL"
 
-[context.deploy-preview.environment]
-HUGO_VERSION = "0.71.1"
-
 [context.branch-deploy]
 command = "hugo --gc --minify -b $DEPLOY_PRIME_URL"
-
-[context.branch-deploy.environment]
-HUGO_VERSION = "0.71.1"
-
-[context.next.environment]
-HUGO_ENABLEGITINFO = "true"
-
