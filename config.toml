@@ -52,6 +52,10 @@ googleAnalytics = "G-DL5R47ZC1H"
         identifier = "photography"
         name = "Photography"
         url = "/photos"
+      [[languages.en.menu.main]]
+        identifier = "resume"
+        name = "Resume"
+        url = "/resume"
 
 [imaging]
     quality = 75

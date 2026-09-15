@@ -1,0 +1,423 @@
+{{ define "main" }}
+<style>
+  .resume { --rule: rgba(255, 255, 255, 0.14); }
+
+  .resume .post-title { margin-bottom: 0.2em; }
+
+  .resume-tagline {
+    margin: 0 0 0.6em;
+    font-size: 1.05rem;
+    line-height: 1.5;
+    opacity: 0.9;
+  }
+
+  .resume-contact {
+    margin: 0 0 2.2em;
+    padding: 0;
+    list-style: none;
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.35em 1.2em;
+    font-size: 0.95rem;
+  }
+  .resume-contact li { margin: 0; }
+
+  .resume-actions { margin: -1.2em 0 2.4em; }
+  .resume-print {
+    font: inherit;
+    font-size: 0.9rem;
+    color: var(--accent);
+    background: transparent;
+    border: 1px solid var(--accent);
+    border-radius: 2px;
+    padding: 0.4em 0.9em;
+    cursor: pointer;
+  }
+  .resume-print:hover { background: var(--accent); color: var(--background); }
+
+  .resume h2 {
+    margin: 2.2em 0 0.9em;
+    padding-bottom: 0.3em;
+    border-bottom: 1px solid var(--rule);
+    font-size: 1.15rem;
+    letter-spacing: 0.04em;
+    text-transform: uppercase;
+  }
+
+  .resume-metrics {
+    display: grid;
+    /* fixed column counts so the eight tiles always fill whole rows */
+    grid-template-columns: repeat(4, 1fr);
+    gap: 1px;
+    background: var(--rule);
+    border: 1px solid var(--rule);
+    margin-bottom: 0.5em;
+  }
+  .resume-metric {
+    background: var(--background);
+    padding: 1em 1.1em;
+  }
+  .resume-metric b {
+    display: block;
+    font-size: 1.5rem;
+    line-height: 1.15;
+    color: var(--accent);
+  }
+  .resume-metric span {
+    display: block;
+    margin-top: 0.35em;
+    font-size: 0.85rem;
+    line-height: 1.4;
+    opacity: 0.85;
+  }
+
+  .resume-role { margin-bottom: 2em; }
+  .resume-role h3 {
+    margin: 0;
+    font-size: 1.05rem;
+  }
+  .resume-role-meta {
+    margin: 0.2em 0 0.7em;
+    font-size: 0.9rem;
+    opacity: 0.75;
+  }
+  .resume-role ul { margin: 0; padding-left: 1.1em; }
+  .resume-role li { margin-bottom: 0.55em; line-height: 1.6; }
+
+  .resume-earlier {
+    margin: 0;
+    padding: 0;
+    list-style: none;
+    font-size: 0.95rem;
+  }
+  .resume-earlier li {
+    margin-bottom: 0.5em;
+    line-height: 1.6;
+  }
+  .resume-earlier b { font-weight: 600; }
+
+  .resume-skills { margin: 0; }
+  .resume-skills dt {
+    float: left;
+    clear: left;
+    width: 10em;
+    font-weight: 600;
+    color: var(--accent);
+    font-size: 0.92rem;
+    line-height: 1.7;
+  }
+  .resume-skills dd {
+    margin: 0 0 0.5em 10em;
+    font-size: 0.92rem;
+    line-height: 1.7;
+  }
+
+  @media (max-width: 860px) {
+    .resume-metrics { grid-template-columns: repeat(2, 1fr); }
+  }
+
+  @media (max-width: 560px) {
+    .resume-skills dt { float: none; width: auto; }
+    .resume-skills dd { margin-left: 0; margin-bottom: 1em; }
+  }
+
+  @media (max-width: 420px) {
+    .resume-metrics { grid-template-columns: 1fr; }
+  }
+
+  @media print {
+    .resume-actions, .resume-print { display: none !important; }
+    .resume, .resume a { color: #000 !important; }
+    .resume { --rule: #bbb; }
+    .resume-metric { background: transparent; }
+    .resume-metric b { color: #000 !important; }
+    .resume-role { page-break-inside: avoid; }
+  }
+</style>
+
+<article class="post resume">
+  <h1 class="post-title">{{ .Title }}</h1>
+
+  <p class="resume-tagline">
+    Staff-level cloud, data and platform engineer with 13 years across data warehouse
+    engineering, solution architecture, cloud engineering and full-stack development.
+    I spend most of my time on cloud cost and performance engineering through IaC,
+    event-driven distributed systems in Go, and agentic AI wired into real production
+    pipelines.
+  </p>
+
+  <ul class="resume-contact">
+    <li>Charlotte, NC</li>
+    <li><a href="mailto:seth.handy@protonmail.com">seth.handy@protonmail.com</a></li>
+    <li><a href="https://linkedin.com/in/seth-handy0001">LinkedIn</a></li>
+    <li><a href="https://github.com/Mummie">GitHub</a></li>
+    <li><a href="https://handy.consulting">handy.consulting</a></li>
+  </ul>
+
+  <div class="resume-actions">
+    <button type="button" class="resume-print" onclick="window.print()">Print / Save as PDF</button>
+  </div>
+
+  <h2>Skills</h2>
+  <dl class="resume-skills">
+    <dt>Languages</dt>
+    <dd>Go, TypeScript, Python, Node.js, SQL, .NET Core, Bash</dd>
+
+    <dt>Cloud &amp; IaC</dt>
+    <dd>AWS, Azure, AWS CDK, Terraform, CloudFormation, Serverless, Docker, Kubernetes, ECS Fargate</dd>
+
+    <dt>Data</dt>
+    <dd>Snowflake, dbt, Airflow, ETL/ELT, Aurora, MySQL, PostgreSQL, MongoDB, DynamoDB, Redis, Elasticsearch, Kafka</dd>
+
+    <dt>AI</dt>
+    <dd>Agentic workflows, Claude, AWS Bedrock, HuggingFace, DeepEval, Promptfoo, LLM evaluation</dd>
+
+    <dt>Frontend</dt>
+    <dd>Angular, RxJS, React, React Native, micro-frontends, Module Federation</dd>
+
+    <dt>Practices</dt>
+    <dd>Distributed systems, CI/CD, observability, automated testing, design patterns, technical leadership</dd>
+  </dl>
+
+  <h2>Selected impact</h2>
+  <div class="resume-metrics">
+    <div class="resume-metric">
+      <b>$13M/yr</b>
+      <span>saved by an IaC-driven x86 &rarr; arm64 Graviton migration</span>
+    </div>
+    <div class="resume-metric">
+      <b>200M+</b>
+      <span>messages/day through an event-driven Go platform on Kafka and EKS</span>
+    </div>
+    <div class="resume-metric">
+      <b>10TB+</b>
+      <span>ingested daily into Snowflake at 99.9% pipeline reliability</span>
+    </div>
+    <div class="resume-metric">
+      <b>400%</b>
+      <span>faster after rescuing a failing legacy PHP system onto Go microservices with zero downtime</span>
+    </div>
+    <div class="resume-metric">
+      <b>62%</b>
+      <span>lower AI inference cost on an agentic code-review pipeline</span>
+    </div>
+    <div class="resume-metric">
+      <b>2 days</b>
+      <span>to stand up a compliant cloud environment, down from 2 weeks, via a Terraform module library used across 50+ environments</span>
+    </div>
+    <div class="resume-metric">
+      <b>20,000+</b>
+      <span>employers served by a benefits platform whose technical direction I own</span>
+    </div>
+    <div class="resume-metric">
+      <b>30%</b>
+      <span>fewer production bugs after coaching engineering teams onto conventional commits, linting and test-driven delivery</span>
+    </div>
+  </div>
+
+  <h2>Experience</h2>
+
+  <div class="resume-role">
+    <h3>Staff Cloud &amp; Platform Engineer &middot; Fortune 500 Enterprise</h3>
+    <p class="resume-role-meta">2024 &ndash; Present</p>
+    <ul>
+      <li>
+        arm64 Graviton offered materially better price-performance than the x86 instances our
+        legacy production workloads sat on, but nobody was volunteering to be first: the apps
+        were old, and the build tooling could not produce arm64 images at all. I drove the
+        migration through Terraform and coordinated the build side of it, standing up a custom
+        CodePipeline that produces multi-architecture images with docker buildx and caches
+        aggressively between runs. That second piece mattered more than expected &mdash; a
+        one-line change to a Java Spring Boot service previously took <b>over 40 minutes</b> to
+        build, push to Nexus, upload to ECR and clear security scanning; <b>the same change now
+        ships in under 10 minutes</b>. With the path proven and the build pain gone, I guided
+        teams across the org onto the pattern: <b>36% lower hosting costs, 14% better
+        performance, and $13M/year in total savings</b>.
+      </li>
+      <li>
+        Built the agentic workflow that made that migration safe: Claude Opus validating
+        arm64-compatible wheels across six production Lambda Layers with an automated
+        reflection loop to catch deployment regressions, at <b>60% lower token usage</b>.
+      </li>
+      <li>
+        Architected an AI code-review pipeline that ingests requirements from the ticketing
+        system and applies per-language rules and custom markdown context &mdash; <b>62% lower
+        inference cost</b>, review turnaround from minutes to seconds, with a second pass that
+        checks the code against the business intent of the ticket.
+      </li>
+      <li>
+        Engineered an automated security validation pipeline that red-teams vulnerability
+        patches in an isolated sandbox before deployment, verifying CVEs are actually
+        eliminated. AWS Bedrock + Claude Opus, CodePipeline, DeepEval and Promptfoo.
+      </li>
+      <li>
+        Architected cloud-native ELT pipelines ingesting <b>10TB+ daily</b> into Snowflake,
+        orchestrated with Python and Airflow at <b>99.9% reliability</b>.
+      </li>
+      <li>
+        Built an event-driven billing pipeline on Step Functions, EventBridge, Aurora and S3
+        feeding a Snowflake warehouse, taking analyst processing from <b>multi-week cycles to
+        one day</b>.
+      </li>
+      <li>
+        Engineered a self-diagnosing debug pipeline that fires targeted SQL diagnostics the
+        moment a pipeline step fails, turning hours of manual investigation into a first-pass
+        root cause that arrives with the alert.
+      </li>
+      <li>
+        Own technical direction for a group benefits platform serving <b>20,000+ employers</b>,
+        defining target-state architecture and service boundaries with architects and tech leads.
+      </li>
+    </ul>
+  </div>
+
+  <div class="resume-role">
+    <h3>Senior Software Engineer &middot; Growth Cybersecurity Consulting Startup</h3>
+    <p class="resume-role-meta">Jan 2024 &ndash; Oct 2024 &middot; Contract &middot; Charlotte, NC</p>
+    <ul>
+      <li>
+        Over a million security alerts a day were arriving from Microsoft Defender, Qualys and
+        CrowdStrike &mdash; three vendors, three payload shapes, three severity schemes &mdash;
+        and analysts were triaging them by hand, which meant real findings sat behind noise. I
+        independently architected a distributed event management system in Go that normalizes
+        every vendor feed into one common event shape and runs it through a custom rule engine
+        that classifies each alert and fires the matching response workflow. <b>1M+ alerts a day
+        now route themselves</b>, and analysts spend their time on the findings the engine
+        surfaces rather than on sorting the queue.
+      </li>
+      <li>
+        Moved that ingestion off synchronous Lambda onto containers on ECS Fargate provisioned
+        with CDK &mdash; <b>60% lower cost and 80% higher throughput</b>.
+      </li>
+      <li>
+        Built a B2B attack-surface management platform in Angular, RxJS, Go and DynamoDB for
+        enterprise financial clients.
+      </li>
+    </ul>
+  </div>
+
+  <div class="resume-role">
+    <h3>Staff Software Engineer &middot; Large Enterprise Healthcare Company</h3>
+    <p class="resume-role-meta">Mar 2020 &ndash; Oct 2023 &middot; Charlotte, NC</p>
+    <ul>
+      <li>
+        Physician referrals moved through a system that could not keep up with the volume the
+        business was putting through it, and rewriting it was constrained by the fact that none
+        of its legacy behavior could be dropped &mdash; every rule in there was load-bearing for
+        someone. I spearheaded the architecture of an event-driven replacement in Go, Kafka and
+        MongoDB on EKS, tuning partitioning and consumer scaling as throughput climbed, and
+        extended the API to cover the legacy business requirements rather than stranding them.
+        <b>The platform scaled past 200M messages a day</b> with the legacy contract intact and
+        software quality held through the migration.
+      </li>
+      <li>
+        Delivered enterprise FHIR applications on NodeJS, NestJS and Angular handling
+        <b>200M+ daily requests</b>.
+      </li>
+      <li>
+        Led the rescue of a failing legacy PHP application, migrating it to Go microservices with
+        <b>zero downtime</b> and a <b>400% performance improvement</b>.
+      </li>
+      <li>
+        An intranet micro-frontend estate had been built by several teams on their own schedules,
+        and it showed: drifting dependency versions, mismatched ECMAScript targets, duplicated
+        components and bundles heavy enough to hurt load times &mdash; independently deployable
+        frontends that could not safely compose. I spearheaded the move to Module Federation on
+        Angular, working the hard parts of it: vetting trusted NPM packages, setting bundle-size
+        budgets, tuning webpack builds and standardizing shared dependency versions and build
+        targets across every remote, while driving adoption of the internal design system so
+        teams stopped rebuilding the same components. <b>Teams could ship independently again
+        without version conflicts</b>, builds got faster, and the estate ran on one set of
+        dependency versions and targets with test-driven development as the default path.
+      </li>
+    </ul>
+  </div>
+
+  <div class="resume-role">
+    <h3>Lead Engineer &middot; High-Growth Sleep-Tech Startup</h3>
+    <p class="resume-role-meta">Sep 2017 &ndash; Mar 2020 &middot; Charlotte, NC</p>
+    <ul>
+      <li>
+        Led a team of six building a React Native app that pulls sleep analytics off consumer IoT
+        devices &mdash; the company&rsquo;s play against Apple Beddit &mdash; backed by a Go and
+        Aurora metrics platform.
+      </li>
+      <li>
+        Overnight sleep tracking only earns trust if the recap is waiting when the user wakes up,
+        but a full night of biometrics is far too much to process while someone stares at a
+        loading spinner. I installed and configured the AWS IoT device fleet capturing sleep
+        cycles and cycle length, heart rate, heart-rate variability, movement and snoring, then
+        built a distributed ingest that uploads the night&rsquo;s readings to Aurora in batched
+        payloads rather than a single blocking write. <b>Users got an instant sleep recap the
+        moment they woke</b>, while the full dataset finished landing behind it &mdash; cutting
+        perceived latency to near zero without shortcutting the pipeline.
+      </li>
+      <li>
+        Partner companies and internal teams kept asking for the underlying sleepcore metrics,
+        and every request meant hand-built exports from the platform team. I designed and shipped
+        a public metrics API in Go and Echo, fronted by API Gateway over Aurora RDS, structured
+        with the builder pattern for composable queries and deployed on ECS Fargate. <b>External
+        developers and partner companies could build their own dashboards and schedule their own
+        pipeline jobs directly against it</b>, turning a recurring manual ask into self-service
+        and opening the metrics platform as a product surface.
+      </li>
+      <li>
+        A direct-to-consumer brand lives or dies on organic search and checkout speed, and both
+        were working against us: the storefronts were aging AngularJS single-page apps that
+        crawlers struggled to index and that made buyers wait on a blank screen, with commerce
+        logic wound into the same codebase. I rebuilt the e-commerce platform as Go microservices
+        on Lambda with Stripe handling payments, then migrated the storefronts onto modern Angular
+        with Angular Universal server-side rendering, backed by a Contentful CMS whose responses
+        were preloaded server-side. <b>Pages became fully indexable and rendered meaningfully
+        faster on first paint</b>, and commerce shipped on its own cadence instead of riding the
+        storefront release.
+      </li>
+    </ul>
+  </div>
+
+  <div class="resume-role">
+    <h3>Senior Software Engineer &middot; Digital Marketing Agency</h3>
+    <p class="resume-role-meta">Mar 2017 &ndash; Sep 2017 &middot; Charlotte, NC</p>
+    <ul>
+      <li>
+        The agency&rsquo;s legacy PHP platform ran on hand-managed VPS boxes &mdash; snowflake
+        servers, no infrastructure-as-code, and configuration drift that put client compliance
+        commitments at risk &mdash; and the window to get off them was a single month. A
+        lift-and-shift would have hit that date while carrying every one of those problems into
+        AWS, so I designed a target architecture that brought the legacy stack up to cloud
+        compliance instead of replicating the VPS setup: containerizing the services with Docker,
+        rebuilding configuration and secrets handling as environment-driven rather than
+        baked into the host, and deploying onto Elastic Beanstalk so the platform got managed
+        provisioning, health checks and rolling deploys without a bespoke control plane.
+        <b>The full migration landed inside the one-month window</b> as a genuine cloud
+        migration rather than a rehost &mdash; reproducible environments, no hand-configured
+        servers left, and a compliance posture the VPS estate could never have met.
+      </li>
+      <li>
+        Refactored the legacy PHP API into Go microservices using the builder pattern, adding
+        structured logging, observability instrumentation, unit test coverage and a unified
+        database access layer that standardized query patterns across services. Scaled the API
+        onto AWS ECS with CloudFormation and Auto Scaling groups, giving it horizontal scaling
+        under load and removing manual deployment overhead.
+      </li>
+    </ul>
+  </div>
+
+  <h2>Earlier</h2>
+  <ul class="resume-earlier">
+    <li>
+      <b>Enterprise Performance Marketing Company</b> &mdash; Software Engineer (2015&ndash;2017). Built a keyword opportunity
+      platform end to end in Go, MySQL and React for enterprise search clients, lifting analyst
+      productivity 60%.
+    </li>
+    <li>
+      <b>Luxury Real Estate Auction House</b> &mdash; Web Developer (2014&ndash;2015).
+    </li>
+  </ul>
+
+  <h2>Education</h2>
+  <p>
+    <b>Cornell University</b> &mdash; Engineering Leadership, minor in Computer Engineering (2020)
+  </p>
+</article>
+{{ end }}
