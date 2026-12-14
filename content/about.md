@@ -1,14 +1,38 @@
 ---
 title: "About"
 date: 2026-09-11
-description: "Seth Handy — staff-level cloud, data and platform engineer in Charlotte, NC."
+description: "Seth Handy is a software engineer in Charlotte, NC with 13 years as a Staff Software Engineer, Fullstack Engineer, Data Engineer, Cloud Engineer and Cloud Architect."
 ---
 
-I'm Seth Handy — a software engineer in Charlotte, NC, with 13 years across data
-warehouse engineering, solution architecture, cloud engineering, full-stack
-development, and staff / tech lead roles. My journey started with video games, mainly with the video game series Halo. I loved that game and was adamantly curious on how it was made, how the enemy AI worked and how the graphics were made. After graduating highschool at 14, I started my first developer job at 15 working for a luxury real estate company and made web pages, salesforce applications and database management. Boring stuff these days but at that time, I thought MySQL was *so cool*. 
+**Seth Handy** is an American software engineer based in Charlotte, North
+Carolina, with 13 years of experience. Rather than staying in one specialty, he
+has worked across the stack in a range of roles: **Staff Software Engineer**,
+**Fullstack Engineer**, **Data Engineer**, **Cloud Engineer** and **Cloud
+Architect**, along with tech lead work.
+
+## Roles I've worked in
+
+- **Staff Software Engineer.** Technical direction for event-driven healthcare
+  platforms at Centene: FHIR/HL7 interoperability, a Go and Kafka referrals
+  system handling 200M+ messages/day, and zero-downtime legacy rescues.
+- **Fullstack Engineer.** Angular, React and React Native front ends on Go,
+  Node.js/NestJS and .NET back ends, from consumer commerce to B2B security
+  platforms.
+- **Data Engineer.** Cloud-native ELT into Snowflake at 10TB+/day with Airflow
+  and dbt, plus warehouse design, data governance and pipeline reliability.
+- **Cloud Engineer.** AWS infrastructure-as-code with CDK and Terraform,
+  Kubernetes, serverless, and cloud cost and performance work.
+- **Cloud Architect.** Designing event-driven AWS architectures (Step Functions,
+  EventBridge, Aurora, S3) and solution architecture for systems that have to
+  scale.
+
+## How I got here
+
+I'm Seth. My journey started with video games, mainly with the video game series Halo. I loved that game and was adamantly curious on how it was made, how the enemy AI worked and how the graphics were made. After graduating highschool at 14, I started my first developer job at 15 working for a luxury real estate company and made web pages, salesforce applications and database management. Boring stuff these days but at that time, I thought MySQL was *so cool*. 
 
 Honestly, it's still cool, especially when you see how much data engineering has evolved since then.
+
+## Today
 
 These days most of my work sits at the intersection of three things: **cloud cost
 and performance engineering through infrastructure-as-code**, **event-driven

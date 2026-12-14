@@ -1,0 +1,39 @@
+{{- /*
+  schema.org structured data for a Google Knowledge Panel about Seth Handy.
+  Every page carries the Person entity under one stable @id, so search engines
+  join all pages to one person. The data lives in [params.person] in config.toml.
+  Past employers go in alumniOf, not worksFor: worksFor means a current employer,
+  and the site deliberately names none (see CLAUDE.md).
+*/ -}}
+{{- with site.Params.person -}}
+{{- $personID := printf "%s#person" ("/" | absURL) -}}
+{{- $alumni := slice -}}
+{{- range .alumniOf -}}{{- $alumni = $alumni | append (dict "@type" "EducationalOrganization" "name" .) -}}{{- end -}}
+{{- range .pastEmployers -}}{{- $alumni = $alumni | append (dict "@type" "Organization" "name" .) -}}{{- end -}}
+{{- $occupations := slice -}}
+{{- range .roles -}}{{- $occupations = $occupations | append (dict "@type" "Occupation" "name" .) -}}{{- end -}}
+{{- $person := dict
+    "@type" "Person"
+    "@id" $personID
+    "name" .name
+    "url" ("/about/" | absURL)
+    "jobTitle" .jobTitle
+    "description" .description
+    "hasOccupation" $occupations
+    "knowsAbout" .knowsAbout
+    "alumniOf" $alumni
+    "sameAs" .sameAs
+    "address" (dict "@type" "PostalAddress" "addressLocality" .city "addressRegion" .region "addressCountry" .country)
+    "nationality" (dict "@type" "Country" "name" "United States")
+-}}
+{{- with .image -}}{{- $person = merge $person (dict "image" (. | absURL)) -}}{{- end -}}
+{{- $graph := slice $person -}}
+{{- if $.IsHome -}}
+  {{- $graph = $graph | append (dict "@type" "WebSite" "@id" (printf "%s#website" ("/" | absURL)) "url" ("/" | absURL) "name" site.Title "author" (dict "@id" $personID) "publisher" (dict "@id" $personID)) -}}
+{{- else if eq $.RelPermalink "/about/" -}}
+  {{- $graph = $graph | append (dict "@type" "ProfilePage" "url" $.Permalink "name" (printf "About %s" .name) "mainEntity" (dict "@id" $personID)) -}}
+{{- else if and $.IsPage (eq $.Section "posts") -}}
+  {{- $graph = $graph | append (dict "@type" "BlogPosting" "headline" $.Title "url" $.Permalink "datePublished" ($.Date.Format "2006-01-02") "description" ($.Description | default $.Summary | plainify) "author" (dict "@id" $personID)) -}}
+{{- end }}
+<script type="application/ld+json">{{ dict "@context" "https://schema.org" "@graph" $graph | jsonify | safeJS }}</script>
+{{- end }}

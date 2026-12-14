@@ -15,7 +15,7 @@ googleAnalytics = "G-DL5R47ZC1H"
     dateform   = "Mon Jan 02, 2006"
     centerTheme = true
     # Shown as the <meta description> on the home page.
-    subtitle    = "Notes on software engineering, AI workflows, and life as a tech lead."
+    subtitle    = "Seth Handy is a software engineer in Charlotte, NC with 13 years as a Staff Software Engineer, Fullstack Engineer, Data Engineer, Cloud Engineer and Cloud Architect. Notes on engineering, AI workflows and tech leadership."
     keywords    = "software engineering, AI workflows, tech lead, staff engineer, cloud, data engineering, Go"
     copyright   = "Seth Handy"
     footerText  = "If it compiled first try I *probably* didn't code it"
@@ -30,6 +30,23 @@ googleAnalytics = "G-DL5R47ZC1H"
     missingBackButtonLabel = "Back to home page"
     minuteReadingTime      = "min read"
     words                  = "words"
+
+    # Structured data (schema.org Person) emitted by layouts/partials/extended_head.html.
+    # Search engines use this to build a Knowledge Panel. Keep it consistent with
+    # content/about.md, and name no current employer (see CLAUDE.md).
+    [params.person]
+        name        = "Seth Handy"
+        jobTitle    = "Staff Software Engineer"
+        description = "Seth Handy is an American software engineer based in Charlotte, North Carolina, with 13 years of experience across roles as a Staff Software Engineer, Fullstack Engineer, Data Engineer, Cloud Engineer and Cloud Architect."
+        city        = "Charlotte"
+        region      = "NC"
+        country     = "US"
+        # image     = "/images/seth-handy.jpg"   # add a headshot here; strongly recommended
+        roles       = ["Staff Software Engineer", "Fullstack Engineer", "Data Engineer", "Cloud Engineer", "Cloud Architect", "Tech Lead"]
+        knowsAbout  = ["Software engineering", "Cloud architecture", "Amazon Web Services", "Data engineering", "Snowflake", "dbt", "Apache Airflow", "Go (programming language)", "TypeScript", "Python", "Terraform", "Kubernetes", "Event-driven architecture", "Apache Kafka", "Agentic AI", "Infrastructure as code", "FHIR"]
+        alumniOf    = ["Cornell University"]
+        pastEmployers = ["Centene", "Averro", "ViscoSoft", "Ritz Marketing", "Red Ventures", "Grand Estates Auction"]
+        sameAs      = ["https://github.com/Mummie", "https://www.linkedin.com/in/seth-handy0001", "https://handy.consulting"]
 
     [params.logo]
         logoText     = "Shandy"
